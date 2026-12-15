@@ -1,0 +1,5 @@
+apiVersion: v2
+name: boutique
+description: Preserved Online Boutique manifests with selected values
+version: 0.1.0
+type: application

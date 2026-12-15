@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: currencyservice
+  namespace: boutique
+  labels:
+    app: currencyservice
+spec:
+  replicas: {{ (index .Values.services "currencyservice").replicas }}
+  selector:
+    matchLabels:
+      app: currencyservice
+  template:
+    metadata:
+      labels:
+        app: currencyservice
+    spec:
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: server
+        image: "{{ (index .Values.services "currencyservice").image.repository }}:{{ (index .Values.services "currencyservice").image.tag }}"
+        ports:
+        - containerPort: 7000
+        env:
+        - name: PORT
+          value: '7000'
+        - name: DISABLE_PROFILER
+          value: '1'
+        readinessProbe:
+          grpc:
+            port: 7000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        livenessProbe:
+          grpc:
+            port: 7000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        resources:
+{{ toYaml (index .Values.services "currencyservice").resources | indent 10 }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}

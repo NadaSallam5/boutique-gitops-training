@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/NadaSallam5/boutique-gitops-training.git
+    targetRevision: main
+    path: manifests/plain
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: boutique
+  syncPolicy:
+    syncOptions:
+    - FailOnSharedResource=true

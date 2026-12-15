@@ -1,0 +1,49 @@
+services:
+  productcatalogservice:
+    image:
+      repository: nadakhaled55/productcatalogservice
+      tag: bbcf1ce
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+  currencyservice:
+    image:
+      repository: nadakhaled55/currencyservice
+      tag: bbcf1ce
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+  cartservice:
+    image:
+      repository: nadakhaled55/cartservice
+      tag: 7e8f258
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+  frontend:
+    image:
+      repository: nadakhaled55/frontend
+      tag: bbcf1ce
+    replicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
