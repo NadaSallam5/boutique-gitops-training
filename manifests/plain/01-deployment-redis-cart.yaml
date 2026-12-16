@@ -6,7 +6,7 @@ metadata:
   labels:
     app: redis-cart
 spec:
-  replicas: 8
+  replicas: 3
   selector:
     matchLabels:
       app: redis-cart
