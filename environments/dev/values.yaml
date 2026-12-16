@@ -27,7 +27,7 @@ services:
     image:
       repository: nadakhaled55/cartservice
       tag: 7e8f258
-    replicas: 5
+    replicas: 1
     resources:
       requests:
         cpu: 100m
