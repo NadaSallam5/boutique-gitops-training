@@ -39,7 +39,7 @@ services:
     image:
       repository: nadakhaled55/frontend
       tag: bbcf1ce
-    replicas: 1
+    replicas: 2
     resources:
       requests:
         cpu: 100m
