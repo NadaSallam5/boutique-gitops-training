@@ -35,7 +35,7 @@ services:
       limits:
         cpu: 300m
         memory: 256Mi
-    frontend:
+  frontend:
     image:
       repository: nadakhaled55/frontend
       tag: "4052891"
