@@ -38,7 +38,7 @@ services:
   frontend:
     image:
       repository: nadakhaled55/frontend
-      tag: "4052891"
+      tag: "bad tag"
     replicas: 2
     resources:
       requests:
