@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: step5-prune-demo
-  labels:
-    app: pruning-demo
-data:
-  message: "This ConfigMap is created to test Argo CD pruning."
